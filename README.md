@@ -36,6 +36,9 @@ The heroine is MaTosia, the best at maths. The villain ElektroMichał has kidnap
 Dotykowe przyciski na ekranie: ◀ ▶ SKOK.
 Touch buttons on screen: ◀ ▶ JUMP.
 
+Klawiatura (komputer): ← → lub A / D — bieganie, ↑ / W / spacja — skok, cyfry 0–9, Backspace i Enter — odpowiedzi w zadaniach.
+Keyboard (computer): ← → or A / D — run, ↑ / W / Space — jump, digits 0–9, Backspace and Enter — answers in tasks.
+
 ## Wersja / Version
 
 Aktualna wersja: **1.42**
