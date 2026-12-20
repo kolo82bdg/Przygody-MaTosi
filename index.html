@@ -594,13 +594,13 @@ function dlgLines(country){
    ani localStorage nie może wysypać gry. */
 var GAMES_KEY="przygody-matosi:games-started";
 /* Ranking jest wspólny dla wszystkich graczy: wpisy leżą na serwerze
-   (kvdb.io) pod kluczem "leaderboard" jako JSON {"entries":[...]},
+   (api.npoint.io) jako JSON {"entries":[...]},
    więc Netlify i GitHub Pages pokazują ten sam ranking. Wpis:
    {name, time, coins, date, flag} — date to data i godzina ukończenia
    gry (ISO), flag to kod kraju gracza z jego IP (np. "IE").
    Gdy serwer nie odpowiada, pokazujemy ranking lokalny z tego
    urządzenia (localStorage) i nie pokazujemy graczowi błędu. */
-var BOARD_URL="https://kvdb.io/8WwAciTb5RXE8Dm6Lbiqit/leaderboard";
+var BOARD_URL="https://api.npoint.io/357920408f5435b87ee5";
 var BOARD_KEY="przygody-matosi:leaderboard";
 function sanitizeEntry(e){
  if(!e||typeof e!=="object")return null;
@@ -1370,7 +1370,7 @@ function fetchWithTimeout(url,opts,ms){
    błędzie sieci/serwera (też 403/404) — wtedy pokazujemy ranking
    lokalny z tego urządzenia, bez pokazywania błędu graczowi.
    Wyjątek: odczyt przed zapisem wyniku (allowMissing), gdzie 404
-   znaczy pusty ranking i wolno go utworzyć zapisem PUT. */
+   znaczy pusty ranking i wolno go utworzyć zapisem POST. */
 function fetchBoardEntries(allowMissing){
  return fetchWithTimeout(BOARD_URL,{},6000).then(function(r){
   if(r.status===404&&allowMissing)return [];
@@ -1452,7 +1452,7 @@ function fetchCountryCode(){
  }).then(null,function(){return ""});
 }
 /* Zapis wyniku: najpierw lokalnie na tym urządzeniu, potem na serwer
-   (GET, dopisanie wpisu, PUT całości). Gdy odczyt z serwera się nie
+   (GET, dopisanie wpisu, POST całości). Gdy odczyt z serwera się nie
    uda (poza 404 = pusty ranking), nie nadpisujemy serwera — wynik
    zostaje lokalnie i pokaże się w rankingu lokalnym. */
 function saveBoardEntry(entry){
@@ -1460,7 +1460,7 @@ function saveBoardEntry(entry){
  return fetchBoardEntries(true).then(function(entries){
   entries.push(entry);
   return fetchWithTimeout(BOARD_URL,{
-   method:"PUT",
+   method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({entries:entries})
   },6000).then(function(r){
