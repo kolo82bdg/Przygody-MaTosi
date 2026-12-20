@@ -86,11 +86,17 @@ canvas,img{-webkit-user-drag:none}
 .stage-btn .stars{color:#f5a623;font-size:16px;letter-spacing:2px;display:block}
 .stage-btn.locked{opacity:.45;background:#e9edf1}
 .stage-btn.current{border-color:#f07d1e;background:#fff0dd}
-textarea.code{width:100%;min-height:110px;border-radius:14px;border:3px solid #bcd9f5;padding:10px;font-family:monospace;font-size:13px;word-break:break-all}
+textarea.code{width:100%;min-height:64px;border-radius:14px;border:3px solid #bcd9f5;padding:12px 10px;font-family:monospace;font-size:21px;font-weight:700;letter-spacing:2px;text-align:center;word-break:break-all}
 input.name{font-size:20px;font-weight:900;text-align:center;padding:12px;border-radius:14px;border:3px solid #bcd9f5;width:min(320px,90%)}
 table.lb{width:100%;border-collapse:collapse;font-size:17px;font-weight:800}
 table.lb td,table.lb th{padding:8px 6px;border-bottom:2px solid #e3edf7;text-align:left}
 table.lb td+td,table.lb th+th{text-align:right;white-space:nowrap}
+#ovBoard .card{max-width:780px}
+table.lb td.lb-name,table.lb th.lb-name{text-align:left;white-space:normal;overflow-wrap:anywhere}
+table.lb td.lb-date,table.lb th.lb-date{text-align:right;white-space:normal;font-size:13.5px;color:#5a7186;line-height:1.25}
+table.lb td.lb-flag,table.lb th.lb-flag{text-align:center;font-size:23px}
+.board-note{font-size:14px;font-weight:800;color:#7d93ab;margin:8px 0 0}
+@media (max-width:560px){table.lb{font-size:14.5px}table.lb td,table.lb th{padding:7px 3px}table.lb td.lb-date{font-size:12px}table.lb td.lb-flag{font-size:20px}}
 .stars-big{font-size:56px;letter-spacing:8px;color:#f5a623;line-height:1.2}
 .stars-big .off{color:#d7dee6}
 .howto{text-align:left;background:#eef6ff;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:700;font-size:16px;line-height:1.55}
@@ -114,7 +120,15 @@ table.lb td+td,table.lb th+th{text-align:right;white-space:nowrap}
  #hudStage{max-width:30vw}
  .ctl{width:66px;height:66px}.ctl.jump{width:80px;height:80px}
  .keypad{grid-template-columns:repeat(3,76px)}
- .card{padding:16px 14px}
+ .card{padding:12px 14px}
+ /* trzy przyciski języka mają się zmieścić na ekranie tytułowym
+    telefonu w pionie bez przewijania */
+ #ovTitle .cast{width:80%}
+ #ovTitle h1{font-size:27px}
+ #titleIntro{font-size:15.5px;line-height:1.35}
+ .lang-row{gap:9px;margin:9px 0 2px}
+ .lang-btn{font-size:19px;padding:11px 26px;min-height:48px}
+ .title-lang-label{font-size:18px}
 }
 .title-lang-label{font-family:"Baloo 2",cursive;font-size:20px;color:#1663b8}
 .title-sound{font-size:15px;margin:2px 0 0}
@@ -249,20 +263,21 @@ table.lb td+td,table.lb th+th{text-align:right;white-space:nowrap}
         <h1>Przygody MaTosi</h1>
         <div class="subtitle">Matematycznej Tosi</div>
         <p id="titleIntro">Tata zniknął! Pomóż MaTosi przejść przez 5 krajów, rozwiązać zadania ElektroMichała i uratować wszystkich!</p>
-        <p class="title-lang-label">Wybierz język / Choose language</p>
+        <p class="title-lang-label">Wybierz język / Choose language / Roghnaigh teanga</p>
         <div class="lang-row lang-main">
           <button class="btn big lang-btn" id="langPl">🇵🇱 Polski</button>
           <button class="btn big blue lang-btn" id="langEn">🇬🇧 English</button>
+          <button class="btn big orange lang-btn" id="langGa">🇮🇪 Gaeilge</button>
         </div>
-        <p class="title-sound">🔊 Dotknij ekranu, żeby włączyć muzykę / Tap the screen for music<br>Jeśli nie słychać, wyłącz tryb cichy / If silent, turn off Silent Mode</p>
+        <p class="title-sound">🔊 Dotknij ekranu, żeby włączyć muzykę / Tap the screen for music / Tapáil an scáileán don cheol<br>Jeśli nie słychać, wyłącz tryb cichy / If silent, turn off Silent Mode / Mura gcloiseann tú é, múch an Mód Ciúin</p>
         <div class="lang-row title-actions">
-          <button class="btn grey" id="titleLoad">📂 Wczytaj grę / Load</button>
-          <button class="btn grey" id="titleBoard">🏆 Ranking / Leaderboard</button>
-          <button class="btn grey" id="titleGallery">👥 Postacie i kraje / Characters &amp; countries</button>
+          <button class="btn grey" id="titleLoad">📂 Wczytaj grę / Load / Lódáil</button>
+          <button class="btn grey" id="titleBoard">🏆 Ranking / Leaderboard / Clár</button>
+          <button class="btn grey" id="titleGallery">👥 Postacie i kraje / Characters &amp; countries / Carachtair agus tíortha</button>
         </div>
-        <p class="games-counter" id="titleGames">🎮 Rozpoczęte gry: 0 · Games started: 0</p>
-        <!-- Numer wersji gry: większe zmiany +0.1, małe poprawki +0.01 (1.2, 1.21, 1.22, …); 1.42 = dodawanie i odejmowanie do 200, większa liczba/cyfra zawsze po lewej -->
-        <p class="version" id="gameVersion">Wersja 1.42 · Version 1.42</p>
+        <p class="games-counter" id="titleGames">🎮 Rozpoczęte gry: 0 · Games started: 0 · Cluichí tosaithe: 0</p>
+        <!-- Numer wersji gry: kilka rzeczy naraz = pełny numer po kropce (1.42 → 1.5), mało małych rzeczy = +0.01 za każdą; 1.5 = wspólny ranking na serwerze z flagą kraju, krótki 25-znakowy kod zapisu, sterowanie tylko strzałkami i spacją, język irlandzki -->
+        <p class="version" id="gameVersion">Wersja 1.5 · Version 1.5 · Leagan 1.5</p>
       </div>
     </div>
 
@@ -356,7 +371,7 @@ table.lb td+td,table.lb th+th{text-align:right;white-space:nowrap}
       <div class="card">
         <h2 id="loadTitle">📂 Wczytaj grę</h2>
         <p id="loadText"></p>
-        <textarea class="code" id="loadCode" placeholder="MATOSIA-..."></textarea>
+        <textarea class="code" id="loadCode" placeholder="25 znaków / 25 characters / 25 carachtar" maxlength="80"></textarea>
         <div>
           <button class="btn big" id="loadGo">▶</button>
           <label class="btn blue" for="loadFile" id="loadFileLabel">📁</label>
@@ -416,29 +431,34 @@ table.lb td+td,table.lb th+th{text-align:right;white-space:nowrap}
 "use strict";
 /* ============ DATA ============ */
 var COUNTRIES=[
- {flag:"🇮🇪",name:{pl:"Irlandia",en:"Ireland"},sky:["#79bfe8","#e6f7e8"],hill:"#69b84f",ground:"#3f9e35",dirt:"#6f4a2c",tint:["#e4f5df","#58a447"],theme:0,cap:50,
+ {flag:"🇮🇪",name:{pl:"Irlandia",en:"Ireland",ga:"Éire"},sky:["#79bfe8","#e6f7e8"],hill:"#69b84f",ground:"#3f9e35",dirt:"#6f4a2c",tint:["#e4f5df","#58a447"],theme:0,cap:50,
   stages:["Clonmel","Limerick","Waterford","Cork","Sligo"],
-  items:[{icon:"☘️",pl:"koniczyna",en:"shamrock"},{icon:"🪙",pl:"złota moneta",en:"gold coin"},{icon:"🪉",pl:"harfa",en:"harp"}],
+  stagesGa:["Cluain Meala","Luimneach","Port Láirge","Corcaigh","Sligeach"],
+  items:[{icon:"☘️",pl:"koniczyna",en:"shamrock",ga:"seamair"},{icon:"🪙",pl:"złota moneta",en:"gold coin",ga:"bonn óir"},{icon:"🪉",pl:"harfa",en:"harp",ga:"cláirseach"}],
   melody:[72,76,79,76,81,79,76,74,72,74,76,74,72,0,69,0],tempo:150},
- {flag:"🇪🇸",name:{pl:"Hiszpania",en:"Spain"},sky:["#ff9e57","#fff0c9"],hill:"#e0a15c",ground:"#e7b96a",dirt:"#b06a35",tint:["#fff0dc","#e08a3c"],theme:1,cap:100,
+ {flag:"🇪🇸",name:{pl:"Hiszpania",en:"Spain",ga:"An Spáinn"},sky:["#ff9e57","#fff0c9"],hill:"#e0a15c",ground:"#e7b96a",dirt:"#b06a35",tint:["#fff0dc","#e08a3c"],theme:1,cap:100,
   stages:["Teneryfa","Lanzarote","Fuerteventura","Tossa de Mar","Barcelona"],
   stagesEn:["Tenerife","Lanzarote","Fuerteventura","Tossa de Mar","Barcelona"],
-  items:[{icon:"🪭",pl:"wachlarz",en:"fan"},{icon:"🎶",pl:"kastaniety",en:"castanets"},{icon:"🍊",pl:"pomarańcza",en:"orange"}],
+  stagesGa:["Tenerife","Lanzarote","Fuerteventura","Tossa de Mar","Barcelona"],
+  items:[{icon:"🪭",pl:"wachlarz",en:"fan",ga:"fean"},{icon:"🎶",pl:"kastaniety",en:"castanets",ga:"castainéid"},{icon:"🍊",pl:"pomarańcza",en:"orange",ga:"oráiste"}],
   melody:[69,72,76,72,77,76,72,71,69,71,72,71,69,0,64,0],tempo:140},
- {flag:"🇺🇸",name:{pl:"USA",en:"USA"},sky:["#8fd3ef","#ffe8c8"],hill:"#c97b4a",ground:"#c98a4b",dirt:"#8a4f28",tint:["#fdeeda","#b5793f"],theme:2,cap:150,
+ {flag:"🇺🇸",name:{pl:"USA",en:"USA",ga:"SAM"},sky:["#8fd3ef","#ffe8c8"],hill:"#c97b4a",ground:"#c98a4b",dirt:"#8a4f28",tint:["#fdeeda","#b5793f"],theme:2,cap:150,
   stages:["Utah","Arizona","Ohio","Nevada","Teksas"],
   stagesEn:["Utah","Arizona","Ohio","Nevada","Texas"],
-  items:[{icon:"🪶",pl:"pióropusz",en:"feather headdress"},{icon:"🗽",pl:"Statua Wolności",en:"Statue of Liberty"},{icon:"🍔",pl:"hamburger",en:"hamburger"}],
+  stagesGa:["Utah","Arizona","Ohio","Nevada","Texas"],
+  items:[{icon:"🪶",pl:"pióropusz",en:"feather headdress",ga:"ceannbheart cleití"},{icon:"🗽",pl:"Statua Wolności",en:"Statue of Liberty",ga:"Dealbh na Saoirse"},{icon:"🍔",pl:"hamburger",en:"hamburger",ga:"burgar"}],
   melody:[67,71,74,71,79,74,71,69,67,69,71,69,67,0,62,0],tempo:155},
- {flag:"🇬🇷",name:{pl:"Grecja",en:"Greece"},sky:["#35a6e8","#dff6ff"],hill:"#7fc7b2",ground:"#e8ddba",dirt:"#9a8a68",tint:["#e2f2ff","#2f7fc4"],theme:3,cap:200,
+ {flag:"🇬🇷",name:{pl:"Grecja",en:"Greece",ga:"An Ghréig"},sky:["#35a6e8","#dff6ff"],hill:"#7fc7b2",ground:"#e8ddba",dirt:"#9a8a68",tint:["#e2f2ff","#2f7fc4"],theme:3,cap:200,
   stages:["Ateny","Kreta","Santorini","Rodos","Corfu"],
   stagesEn:["Athens","Crete","Santorini","Rhodes","Corfu"],
-  items:[{icon:"🫒",pl:"oliwka",en:"olive"},{icon:"🍇",pl:"winogrono",en:"grapes"},{icon:"🖼️",pl:"ikona Maryi",en:"icon of Mary"}],
+  stagesGa:["An Aithin","An Chréit","Santorini","Ródas","Corfu"],
+  items:[{icon:"🫒",pl:"oliwka",en:"olive",ga:"ológ"},{icon:"🍇",pl:"winogrono",en:"grapes",ga:"fíonchaora"},{icon:"🖼️",pl:"ikona Maryi",en:"icon of Mary",ga:"íocón Mhuire"}],
   melody:[74,77,81,77,82,81,77,76,74,76,77,76,74,0,69,0],tempo:165},
- {flag:"🇵🇱",name:{pl:"Polska",en:"Poland"},sky:["#7ec3ef","#fff4cf"],hill:"#79b657",ground:"#57a83e",dirt:"#77502e",tint:["#fde8e8","#c94f4f"],theme:4,cap:200,
+ {flag:"🇵🇱",name:{pl:"Polska",en:"Poland",ga:"An Pholainn"},sky:["#7ec3ef","#fff4cf"],hill:"#79b657",ground:"#57a83e",dirt:"#77502e",tint:["#fde8e8","#c94f4f"],theme:4,cap:200,
   stages:["Toruń","Poznań","Warszawa","Kraków","Bydgoszcz"],
   stagesEn:["Toruń","Poznań","Warsaw","Kraków","Bydgoszcz"],
-  items:[{icon:"🥟",pl:"pieróg",en:"pieróg (dumpling)"},{icon:"🦅",pl:"biały orzeł",en:"white eagle"},{icon:"⚔️",pl:"szabla",en:"sabre"}],
+  stagesGa:["Toruń","Poznań","Vársá","Kraków","Bydgoszcz"],
+  items:[{icon:"🥟",pl:"pieróg",en:"pieróg (dumpling)",ga:"pieróg"},{icon:"🦅",pl:"biały orzeł",en:"white eagle",ga:"iolar bán"},{icon:"⚔️",pl:"szabla",en:"sabre",ga:"séibear"}],
   melody:[72,74,76,79,81,79,76,74,76,74,72,74,72,0,67,0],tempo:145}
 ];
 var I18N={
@@ -447,7 +467,7 @@ var I18N={
   flagGood:"Tak! To jest ",flagBad:"Nie… Przyjrzyj się fladze i spróbuj jeszcze raz!",
   complete:"Poziom ukończony!",map:"🗺️ Mapa przygody",menu:"Menu",resume:"▶ Graj dalej",save:"💾 Zapisz",load:"📂 Wczytaj",
   board:"🏆 Ranking",restart:"🔄 Od początku",copy:"📋 Kopiuj kod",download:"⬇ Pobierz plik",close:"✖ Zamknij",
-  saveTitle:"💾 Zapisz grę",saveText:"Skopiuj ten kod albo pobierz plik i trzymaj go w bezpiecznym miejscu. Z tym kodem wrócisz do gry w tym samym miejscu — razem z czasem i rankingiem.",
+  saveTitle:"💾 Zapisz grę",saveText:"Skopiuj ten krótki kod (25 znaków) albo pobierz plik i trzymaj go w bezpiecznym miejscu. Z tym kodem wrócisz do gry w tym samym miejscu — z czasem i wszystkim innym. Ranking jest wspólny na serwerze, więc nie ma go w kodzie.",
   copied:"Kod skopiowany! ✔",loadTitle:"📂 Wczytaj grę",loadText:"Wklej kod zapisu, wpisz kod kraju albo wybierz pobrany wcześniej plik.",
   loadGo:"▶ Wczytaj",loadFile:"📁 Plik",loadBad:"Ten kod nie działa. Sprawdź, czy wkleiłaś cały kod.",
   boardTitle:"🏆 Najlepsze wyniki",boardEmpty:"Jeszcze nikt nie ukończył gry. Bądź pierwsza!",
@@ -455,18 +475,19 @@ var I18N={
   over:"Koniec żyć!",overText:"Nie martw się — czas leci dalej, a ty spróbuj jeszcze raz. Dasz radę, MaTosiu!",
   retry:"▶ Spróbuj jeszcze raz",mapBtn:"🗺️ Mapa",locked:"🔒",needItems:"Najpierw zbierz 3 przedmioty w tym kraju, żeby otworzyć misję ratunkową!",
   itemGot:"Znalazłaś: ",extraLife:"100 monet = dodatkowe życie! ❤️",time:"Czas",name:"Imię",coins:"Monety",
-  howText:"🏃 <b>◀ ▶</b> — bieganie (albo strzałki na klawiaturze)<br>⬆ <b>SKOK</b> — skakanie (albo spacja)<br>🤖 ElektroMichał blokuje drogę — rozwiąż jego zadanie, żeby przejść!<br>🪙 Zbieraj monety: 100 monet = dodatkowe życie.<br>⭐ Zbierz 3 przedmioty w każdym kraju, żeby otworzyć misję ratunkową.<br>❤️ Uważaj na kolce i dziury — tracisz życie i zaczynasz poziom od początku, a czas leci dalej!<br>💾 W menu (☰) zapiszesz i wczytasz grę.",
+  howText:"🏃 <b>◀ ▶</b> — bieganie (na klawiaturze: strzałki ← →)<br>⬆ <b>SKOK</b> — skakanie (na klawiaturze: spacja)<br>🔢 W zadaniach ElektroMichała: cyfry <b>0–9</b>, <b>Backspace</b> poprawia, <b>Enter</b> zatwierdza.<br>🤖 ElektroMichał blokuje drogę — rozwiąż jego zadanie, żeby przejść!<br>🪙 Zbieraj monety: 100 monet = dodatkowe życie.<br>⭐ Zbierz 3 przedmioty w każdym kraju, żeby otworzyć misję ratunkową.<br>❤️ Uważaj na kolce i dziury — tracisz życie i zaczynasz poziom od początku, a czas leci dalej!<br>💾 W menu (☰) zapiszesz i wczytasz grę.",
   stageOf:"Poziom",mission:"Misja ratunkowa!",yourTime:"Twój czas: ",askAgain:"Czy chcesz zacząć grę od początku?",
   gamesStarted:"Rozpoczęte gry",
   gallery:"👥 Postacie i kraje",galleryCast:"🎭 Postacie",galleryCountries:"🌍 Kraje",
   rescue:"🆘 Do uratowania: ",greeceNote:"🌑 5. poziom (Corfu) jest ciemny i brudny — to kryjówka Bałaganiarza. Po jego pokonaniu robi się jasno i czysto!",
-  mapHint:"Dotknij poziom, żeby na nim zagrać. ⭐ = gwiazdki za ukończone poziomy."},
+  mapHint:"Dotknij poziom, żeby na nim zagrać. ⭐ = gwiazdki za ukończone poziomy.",
+  date:"Data",flagCol:"Flaga",boardLocal:"Ranking z tego urządzenia",boardLoading:"Wczytywanie rankingu…",boardSaving:"Zapisywanie…"},
  en:{jump:"JUMP",how:"How to play?",start:"▶ Start!",next:"Next ▶",flagQ:"Which country is this?",riddle:"Riddle time! What is…?",
   good:"Bravo! Well counted! The way is clear! 🎉",bad:"Not this time! Try again — you can do it! 💪",
   flagGood:"Yes! This is ",flagBad:"No… Look at the flag and try again!",
   complete:"Level complete!",map:"🗺️ Adventure map",menu:"Menu",resume:"▶ Keep playing",save:"💾 Save",load:"📂 Load",
   board:"🏆 Leaderboard",restart:"🔄 Start over",copy:"📋 Copy code",download:"⬇ Download file",close:"✖ Close",
-  saveTitle:"💾 Save game",saveText:"Copy this code or download the file and keep it somewhere safe. With this code you can come back to the same place — with your time and leaderboard too.",
+  saveTitle:"💾 Save game",saveText:"Copy this short code (25 characters) or download the file and keep it somewhere safe. With this code you can come back to the same place — with your time and everything else. The leaderboard is shared on the server, so it is not in the code.",
   copied:"Code copied! ✔",loadTitle:"📂 Load game",loadText:"Paste your save code, type a country code, or choose the file you downloaded before.",
   loadGo:"▶ Load",loadFile:"📁 File",loadBad:"That code does not work. Check you pasted the whole code.",
   boardTitle:"🏆 Best results",boardEmpty:"Nobody has finished the game yet. Be the first!",
@@ -474,20 +495,46 @@ var I18N={
   over:"Out of lives!",overText:"Don't worry — the clock keeps running, and you can try again. You can do it, MaTosia!",
   retry:"▶ Try again",mapBtn:"🗺️ Map",locked:"🔒",needItems:"First collect the 3 items in this country to open the rescue mission!",
   itemGot:"You found: ",extraLife:"100 coins = an extra life! ❤️",time:"Time",name:"Name",coins:"Coins",
-  howText:"🏃 <b>◀ ▶</b> — run (or arrow keys)<br>⬆ <b>JUMP</b> — jump (or spacebar)<br>🤖 ElektroMichał blocks the way — solve his maths problem to pass!<br>🪙 Collect coins: 100 coins = an extra life.<br>⭐ Collect 3 items in each country to open the rescue mission.<br>❤️ Watch out for spikes and holes — you lose a life and restart the level, and the clock keeps running!<br>💾 Save and load your game in the menu (☰).",
+  howText:"🏃 <b>◀ ▶</b> — run (keyboard: arrow keys ← →)<br>⬆ <b>JUMP</b> — jump (keyboard: spacebar)<br>🔢 In ElektroMichał's problems: digits <b>0–9</b>, <b>Backspace</b> to fix, <b>Enter</b> to confirm.<br>🤖 ElektroMichał blocks the way — solve his maths problem to pass!<br>🪙 Collect coins: 100 coins = an extra life.<br>⭐ Collect 3 items in each country to open the rescue mission.<br>❤️ Watch out for spikes and holes — you lose a life and restart the level, and the clock keeps running!<br>💾 Save and load your game in the menu (☰).",
   stageOf:"Level",mission:"Rescue mission!",yourTime:"Your time: ",askAgain:"Do you want to start the game from the beginning?",
   gamesStarted:"Games started",
   gallery:"👥 Characters & countries",galleryCast:"🎭 Characters",galleryCountries:"🌍 Countries",
   rescue:"🆘 To rescue: ",greeceNote:"🌑 Level 5 (Corfu) is dark and messy — it is Bałaganiarz's hideout. Once he is beaten, it turns bright and clean!",
-  mapHint:"Tap a level to play it. ⭐ = stars for finished levels."}
+  mapHint:"Tap a level to play it. ⭐ = stars for finished levels.",
+  date:"Date",flagCol:"Flag",boardLocal:"Leaderboard from this device",boardLoading:"Loading leaderboard…",boardSaving:"Saving…"},
+ ga:{jump:"LÉIM",how:"Conas imirt?",start:"▶ Tosaigh!",next:"Ar aghaidh ▶",flagQ:"Cén tír í seo?",riddle:"Am na tomhaise! Cé mhéad atá…?",
+  good:"Maith thú! Ceart go leor! Tá an bealach saor! 🎉",bad:"Ní an uair seo! Bain triail eile as — is féidir leat é! 💪",
+  flagGood:"Sea! Is í ",flagBad:"Ní hea… Féach ar an mbratach agus bain triail eile as!",
+  complete:"Leibhéal críochnaithe!",map:"🗺️ Léarscáil na heachtra",menu:"Roghchlár",resume:"▶ Lean ar aghaidh",save:"💾 Sábháil",load:"📂 Lódáil",
+  board:"🏆 Clár na gceannairí",restart:"🔄 Tosaigh arís",copy:"📋 Cóipeáil an cód",download:"⬇ Íoslódáil an comhad",close:"✖ Dún",
+  saveTitle:"💾 Sábháil an cluiche",saveText:"Cóipeáil an cód gearr seo (25 carachtar) nó íoslódáil an comhad agus coinnigh in áit shábháilte é. Leis an gcód seo tiocfaidh tú ar ais go dtí an áit chéanna — leis an am agus gach rud eile. Tá an clár comhroinnte ar an bhfreastalaí, mar sin níl sé sa chód.",
+  copied:"Cóipeáladh an cód! ✔",loadTitle:"📂 Lódáil an cluiche",loadText:"Greamaigh do chód sábhála, clóscríobh cód tíre, nó roghnaigh an comhad a d'íoslódáil tú roimhe seo.",
+  loadGo:"▶ Lódáil",loadFile:"📁 Comhad",loadBad:"Ní oibríonn an cód sin. Seiceáil gur ghreamaigh tú an cód ar fad.",
+  boardTitle:"🏆 Na torthaí is fearr",boardEmpty:"Níor chríochnaigh aon duine an cluiche fós. Bí thusa an chéad duine!",
+  finish:"Shábháil tú Daidí! 🎉",finishSave:"🏆 Sábháil an toradh sa chlár",again:"🔄 Imir ón tús arís",
+  over:"Níl aon bheatha fágtha!",overText:"Ná bíodh imní ort — tá an clog ag rith fós, agus is féidir leat triail eile a bhaint as. Is féidir leat é, a MaTosia!",
+  retry:"▶ Bain triail eile as",mapBtn:"🗺️ Léarscáil",locked:"🔒",needItems:"Bailigh na 3 rud sa tír seo ar dtús chun an misean tarrthála a oscailt!",
+  itemGot:"Fuair tú: ",extraLife:"100 bonn = beatha bhreise! ❤️",time:"Am",name:"Ainm",coins:"Boinn",
+  howText:"🏃 <b>◀ ▶</b> — rith (ar an méarchlár: na saigheada ← →)<br>⬆ <b>LÉIM</b> — léim (ar an méarchlár: an spásbharra)<br>🔢 I bhfadhbanna ElektroMichał: na digití <b>0–9</b>, <b>Backspace</b> chun ceartú, <b>Enter</b> chun deimhniú.<br>🤖 Cuireann ElektroMichał bac ar an mbealach — réitigh a fhadhb mata chun dul thairis!<br>🪙 Bailigh boinn: 100 bonn = beatha bhreise.<br>⭐ Bailigh 3 rud i ngach tír chun an misean tarrthála a oscailt.<br>❤️ Bí cúramach leis na spící agus na poill — caillfidh tú beatha agus tosóidh tú an leibhéal arís, agus tá an clog ag rith fós!<br>💾 Sábháil agus lódáil do chluiche sa roghchlár (☰).",
+  stageOf:"Leibhéal",mission:"Misean tarrthála!",yourTime:"Do chuid ama: ",askAgain:"Ar mhaith leat an cluiche a thosú ón tús arís?",
+  gamesStarted:"Cluichí tosaithe",
+  gallery:"👥 Carachtair agus tíortha",galleryCast:"🎭 Carachtair",galleryCountries:"🌍 Tíortha",
+  rescue:"🆘 Le sábháil: ",greeceNote:"🌑 Tá leibhéal 5 (Corfu) dorcha agus salach — is é sin folach Bałaganiarz. Nuair a bhuaitear air, éiríonn sé geal agus glan!",
+  mapHint:"Tapáil leibhéal chun é a imirt. ⭐ = réaltaí do leibhéil críochnaithe.",
+  date:"Dáta",flagCol:"Bratach",boardLocal:"Clár ón ngléas seo",boardLoading:"Ag lódáil an chláir…",boardSaving:"Ag sábháil…"}
 };
 function dlgLines(country){
  var L=G.lang;
- if(country===-1) return L==="pl"?[
-  {face:"👧",who:"MaTosia",text:"Tata zniknął! Muszę go znaleźć. Zaczynam w Irlandii — tu mieszkamy, tu musi być jakiś ślad."},
-  {face:"🤖⚡",who:"ElektroMichał",text:"Hej, MaTosiu! Jestem ElektroMichał. Żeby iść dalej, rozwiąż moje zadanie. Gotowa?"}]:[
-  {face:"👧",who:"MaTosia",text:"Dad has disappeared! I have to find him. I start in Ireland — we live here, there must be a clue."},
-  {face:"🤖⚡",who:"ElektroMichał",text:"Hey, MaTosia! I am ElektroMichał. To go further, solve my maths problem. Ready?"}];
+ if(country===-1){
+  if(L==="ga")return[
+   {face:"👧",who:"MaTosia",text:"Tá Daidí imithe! Caithfidh mé é a aimsiú. Tosaím in Éirinn — tá cónaí orainn anseo, caithfidh leid a bheith anseo."},
+   {face:"🤖⚡",who:"ElektroMichał",text:"Haigh, a MaTosia! Is mise ElektroMichał. Chun dul níos faide, réitigh mo fhadhb mata. An bhfuil tú réidh?"}];
+  return L==="pl"?[
+   {face:"👧",who:"MaTosia",text:"Tata zniknął! Muszę go znaleźć. Zaczynam w Irlandii — tu mieszkamy, tu musi być jakiś ślad."},
+   {face:"🤖⚡",who:"ElektroMichał",text:"Hej, MaTosiu! Jestem ElektroMichał. Żeby iść dalej, rozwiąż moje zadanie. Gotowa?"}]:[
+   {face:"👧",who:"MaTosia",text:"Dad has disappeared! I have to find him. I start in Ireland — we live here, there must be a clue."},
+   {face:"🤖⚡",who:"ElektroMichał",text:"Hey, MaTosia! I am ElektroMichał. To go further, solve my maths problem. Ready?"}];
+ }
  var all={
   pl:[
    [{face:"🐶",who:"Zetka",text:"Hau! Jestem Zetka! Idę z tobą, MaTosiu. Razem znajdziemy tatę!"}],
@@ -518,7 +565,22 @@ function dlgLines(country){
     {face:"👧",who:"MaTosia",text:"We will clean this mess right away — together with Mum!"},
     {face:"👩",who:"Mum",text:"Thank you, my daughter! It is bright and clean now!"}],
    [{face:"👨",who:"Dad",text:"MaTosia! I knew you would come for me! I am so proud of you!"},
-    {face:"👧",who:"MaTosia",text:"Dad! I rescued everyone! We are together again!"}]]
+    {face:"👧",who:"MaTosia",text:"Dad! I rescued everyone! We are together again!"}]],
+  ga:[
+   [{face:"🐶",who:"Zetka",text:"Amh-amh! Is mise Zetka! Tá mé ag teacht leat, a MaTosia. Le chéile aimseoimid Daidí!"}],
+   [{face:"👧🏽",who:"Mania",text:"A MaTosia! D'fhuadaigh Toffee mé! Cabhraigh liom!"},
+    {face:"🐕",who:"Toffee",text:"Amh amh! Ní raibh uaim ach imirt! Tá brón orm, a Mhania!"},
+    {face:"👧",who:"MaTosia",text:"A Toffee, má chabhraíonn tú liom Daidí a lorg, beidh tú i do chara agam."},
+    {face:"🐕",who:"Toffee",text:"Amh! Geallaim! Beidh mé go maith!"}],
+   [{face:"👧🏻",who:"Amelia",text:"A MaTosia! Tá Coby do mo choinneáil anseo! Sábháil mé!"},
+    {face:"🤠",who:"Buachaill Bó Coby",text:"Howdy, a chailín bhig! Ní fhágfaidh aon duine gan mo chead! Agus gheobhaidh tú cead nuair a réiteoidh tú mo chuid fadhbanna!"},
+    {face:"👧🏻",who:"Amelia",text:"Go raibh maith agat, a MaTosia! Is tusa an deirfiúr is fearr ar domhan!"}],
+   [{face:"👩",who:"Mamaí",text:"A MaTosia, a stór! Chuir Bałaganiarz faoi ghlas mé sa salachar seo! Cabhraigh liom!"},
+    {face:"🧦",who:"Bałaganiarz",text:"He he! Tá mo áit salach agus fanfaidh sí salach! Ní ghlanann aon duine anseo!"},
+    {face:"👧",who:"MaTosia",text:"Glanfaimid an salachar seo láithreach — le Mamaí!"},
+    {face:"👩",who:"Mamaí",text:"Go raibh maith agat, a iníon! Tá sé geal agus glan anois!"}],
+   [{face:"👨",who:"Daidí",text:"A MaTosia! Bhí a fhios agam go dtiocfá ar mo shon! Tá mé chomh bródúil asat!"},
+    {face:"👧",who:"MaTosia",text:"A Dhaidí! Shábháil mé gach duine! Táimid le chéile arís!"}]]
  };
  return all[L][country];
 }
@@ -531,6 +593,40 @@ function dlgLines(country){
    (brak internetu), pokazujemy ten lokalny licznik. Żaden błąd sieci
    ani localStorage nie może wysypać gry. */
 var GAMES_KEY="przygody-matosi:games-started";
+/* Ranking jest wspólny dla wszystkich graczy: wpisy leżą na serwerze
+   (kvdb.io) pod kluczem "leaderboard" jako JSON {"entries":[...]},
+   więc Netlify i GitHub Pages pokazują ten sam ranking. Wpis:
+   {name, time, coins, date, flag} — date to data i godzina ukończenia
+   gry (ISO), flag to kod kraju gracza z jego IP (np. "IE").
+   Gdy serwer nie odpowiada, pokazujemy ranking lokalny z tego
+   urządzenia (localStorage) i nie pokazujemy graczowi błędu. */
+var BOARD_URL="https://kvdb.io/8WwAciTb5RXE8Dm6Lbiqit/leaderboard";
+var BOARD_KEY="przygody-matosi:leaderboard";
+function sanitizeEntry(e){
+ if(!e||typeof e!=="object")return null;
+ var name=String(e.name==null?"":e.name).trim().slice(0,24);
+ var time=Number(e.time),coins=Number(e.coins);
+ if(!name||!isFinite(time)||time<=0)return null;
+ return {name:name,time:Math.round(time),
+  coins:isFinite(coins)&&coins>=0?Math.round(coins):0,
+  date:typeof e.date==="string"?e.date:"",
+  flag:typeof e.flag==="string"?e.flag.trim().slice(0,8):""};
+}
+function sanitizeEntries(list){
+ if(!Array.isArray(list))return null;
+ var out=[];
+ list.forEach(function(e){var s=sanitizeEntry(e);if(s)out.push(s)});
+ return out;
+}
+function readLocalBoard(){
+ try{
+  var list=sanitizeEntries(JSON.parse(localStorage.getItem(BOARD_KEY)||"[]"));
+  return list||[];
+ }catch(e){return []}
+}
+function storeLocalBoard(){
+ try{localStorage.setItem(BOARD_KEY,JSON.stringify(G.leaderboard||[]))}catch(e){}
+}
 var GAMES_GET_URL="https://abacus.jasoncameron.dev/get/przygody-matosi/games-started";
 var GAMES_HIT_URL="https://abacus.jasoncameron.dev/hit/przygody-matosi/games-started";
 function readGamesStarted(){
@@ -595,7 +691,7 @@ function bumpGamesStarted(){
 function freshState(lang){
  return {lang:lang||"pl",country:0,stage:0,lives:3,coins:0,coinBank:0,
   stars:new Array(25).fill(0),items:[0,1,2,3,4].map(function(){return[false,false,false]}),
-  maxUnlocked:0,elapsed:0,leaderboard:[],finished:false,started:false,gamesStarted:displayedGamesStarted(),flagDone:[false,false,false,false,false]};
+  maxUnlocked:0,elapsed:0,leaderboard:readLocalBoard(),finished:false,started:false,gamesStarted:displayedGamesStarted(),flagDone:[false,false,false,false,false]};
 }
 var G=freshState("pl");
 refreshGlobalGames(); /* przy otwarciu gry pobierz łączną liczbę rozpoczętych gier */
@@ -608,7 +704,7 @@ window.addEventListener("storage",function(e){
 var mode="title"; /* title, how, dialogue, flag, play, question, complete, map, menu, save, load, board, gallery, finish, over */
 var prevMode="play";
 var T=function(){return I18N[G.lang]};
-function stageName(c,s){var co=COUNTRIES[c];return (G.lang==="en"&&co.stagesEn)?co.stagesEn[s]:co.stages[s]}
+function stageName(c,s){var co=COUNTRIES[c];if(G.lang==="ga"&&co.stagesGa)return co.stagesGa[s];return (G.lang==="en"&&co.stagesEn)?co.stagesEn[s]:co.stages[s]}
 function tasksFor(c,s){return 3+s} /* 3,4,5,6,7 per country, rising */
 
 /* ============ AUDIO: chiptune music + sfx ============
@@ -926,7 +1022,7 @@ function updateHUD(){
 }
 function updateGamesCounter(){
  var n=G.gamesStarted||0;
- document.getElementById("titleGames").textContent="🎮 Rozpoczęte gry: "+n+" · Games started: "+n;
+ document.getElementById("titleGames").textContent="🎮 Rozpoczęte gry: "+n+" · Games started: "+n+" · Cluichí tosaithe: "+n;
  document.getElementById("menuGames").textContent="🎮 "+T().gamesStarted+": "+n;
 }
 function applyTexts(){
@@ -996,6 +1092,7 @@ document.getElementById("dlgNext").addEventListener("click",function(){audioInit
    na poziom (z poprzedniego poziomu, z mapy, z zapisu i po końcu żyć),
    ale nie po stracie jednego życia, bo respawn nie woła beginStage. */
 function corfuIntroLines(){
+ if(G.lang==="ga")return[{face:"👧",who:"MaTosia",text:"Ó, a leithéid de shalachar — stocaí, bróg agus bruscar eile ar an talamh! Bałaganiarz a rinne an salachar seo!"}];
  return G.lang==="pl"
   ?[{face:"👧",who:"MaTosia",text:"Ojej, jaki tu bałagan — skarpetki, but i inne śmieci na ziemi! Ten bałagan zrobił Bałaganiarz!"}]
   :[{face:"👧",who:"MaTosia",text:"Oh no, what a mess — socks, a shoe and other rubbish on the ground! Bałaganiarz made this mess!"}];
@@ -1113,11 +1210,88 @@ document.getElementById("btnMusic").addEventListener("click",function(){
  document.getElementById("btnMusic").textContent=musicOn?"🎵":"🔇";
  if(musicOn&&AC){nextStepTime=AC.currentTime+0.06;sfx("good")}
 });
+/* Krótki kod zapisu: 25 znaków, bez prefiksu. 23 znaki danych
+   w alfabecie 62 znaków (cyfry + małe i wielkie litery; 62^23 mieści
+   136 bitów) + 2 znaki kontrolne na literówki. Pola w bitach: język 2
+   (pl/en/ga), kraj 3, etap 3, życia 3, monety 10, bank monet 10,
+   gwiazdki 25×2=50, przedmioty 15, maks. odblokowane 3, czas
+   w sekundach 16, ukończona 1, rozpoczęta 1, rozpoczęte gry 14,
+   flagi odgadnięte 5 — razem 136 bitów. Maks. odblokowane sięga 24,
+   więc 3 bity go nie mieszczą: przy wczytaniu przeliczamy je
+   z gwiazdek i bieżącej pozycji (ukończony etap zawsze ma gwiazdkę,
+   a bieżący etap jest odblokowany), bez straty postępu.
+   Wielkość liter w kodzie ma
+   znaczenie. Rankingu nie ma w kodzie: jest wspólny na serwerze. */
+var SAVE_ALPHABET="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+var SAVE_LANGS=["pl","en","ga"];
+function saveChecksum(digits){
+ var h=0;
+ for(var i=0;i<digits.length;i++)h=(h*33+digits[i]+1)%3844; /* 62*62 */
+ return h;
+}
+function encodeSaveCode(state,gamesStarted){
+ var bits=[];
+ function put(value,width){
+  var v=Math.max(0,Math.min(Math.pow(2,width)-1,Math.round(Number(value)||0)));
+  for(var i=width-1;i>=0;i--)bits.push((v>>i)&1);
+ }
+ put(Math.max(0,SAVE_LANGS.indexOf(state.lang)),2);
+ put(state.country,3);put(state.stage,3);put(state.lives,3);
+ put(state.coins,10);put(state.coinBank,10);
+ for(var i=0;i<25;i++)put(state.stars[i]||0,2);
+ for(var c=0;c<5;c++)for(var k=0;k<3;k++)put(state.items[c]&&state.items[c][k]?1:0,1);
+ put(state.maxUnlocked,3);
+ put(Math.floor((state.elapsed||0)/1000),16);
+ put(state.finished?1:0,1);put(state.started?1:0,1);
+ put(gamesStarted||0,14);
+ for(var f=0;f<5;f++)put(state.flagDone[f]?1:0,1);
+ var num=0n;
+ bits.forEach(function(b){num=num*2n+BigInt(b)});
+ var digits=[];
+ for(var j=0;j<23;j++){digits.unshift(Number(num%62n));num=num/62n}
+ var sum=saveChecksum(digits);
+ digits.push(Math.floor(sum/62));digits.push(sum%62);
+ return digits.map(function(d){return SAVE_ALPHABET[d]}).join("");
+}
+function decodeSaveCode(text){
+ var clean=String(text||"").replace(/[\s-]/g,"");
+ if(clean.length!==25)return null;
+ var digits=[];
+ for(var i=0;i<25;i++){
+  var d=SAVE_ALPHABET.indexOf(clean[i]);
+  if(d<0)return null;
+  digits.push(d);
+ }
+ if(saveChecksum(digits.slice(0,23))!==digits[23]*62+digits[24])return null;
+ var num=0n;
+ digits.slice(0,23).forEach(function(d){num=num*62n+BigInt(d)});
+ if(num>=(1n<<136n))return null;
+ var bits=[];
+ for(var b=135;b>=0;b--)bits.push(Number((num>>BigInt(b))&1n));
+ var pos=0;
+ function get(width){
+  var v=0;for(var i=0;i<width;i++)v=v*2+bits[pos++];
+  return v;
+ }
+ var langIdx=get(2),country=get(3),stage=get(3),lives=get(3);
+ var coins=get(10),coinBank=get(10),stars=[],items=[];
+ for(var s=0;s<25;s++)stars.push(get(2));
+ for(var c=0;c<5;c++){var row=[];for(var k=0;k<3;k++)row.push(get(1)===1);items.push(row)}
+ get(3); /* maks. odblokowane przeliczane niżej z gwiazdek i pozycji */
+ var elapsedSec=get(16);
+ var finished=get(1)===1,started=get(1)===1,gamesStarted=get(14),flagDone=[];
+ for(var f=0;f<5;f++)flagDone.push(get(1)===1);
+ if(langIdx>2||country>4||stage>4)return null;
+ var maxUnlocked=country*5+stage;
+ for(var u=0;u<25;u++)if(stars[u]>0&&u+1>maxUnlocked)maxUnlocked=u+1;
+ if(maxUnlocked>24)maxUnlocked=24;
+ return {lang:SAVE_LANGS[langIdx],country:country,stage:stage,
+  lives:Math.max(1,lives),coins:coins,coinBank:coinBank,stars:stars,
+  items:items,maxUnlocked:maxUnlocked,elapsed:elapsedSec*1000,
+  finished:finished,started:started,gamesStarted:gamesStarted,flagDone:flagDone};
+}
 function saveCode(){
- var data={v:1,lang:G.lang,country:G.country,stage:G.stage,lives:G.lives,coins:G.coins,coinBank:G.coinBank,
-  stars:G.stars,items:G.items,maxUnlocked:G.maxUnlocked,elapsed:G.elapsed,leaderboard:G.leaderboard,
-  finished:G.finished,started:G.started,gamesStarted:localGamesStarted||0,flagDone:G.flagDone};
- return "MATOSIA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+ return encodeSaveCode(G,localGamesStarted||0);
 }
 function openSave(){
  mode="save";showOverlay("ovSave");applyTexts();
@@ -1167,30 +1341,133 @@ document.getElementById("loadGo").addEventListener("click",function(){
  var typed=document.getElementById("loadCode").value.trim().toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  if(Object.prototype.hasOwnProperty.call(COUNTRY_CODES,typed)){loadCountryCode(COUNTRY_CODES[typed]);return}
- try{
-  var raw=document.getElementById("loadCode").value.trim().replace(/^MATOSIA-/,"");
-  var d=JSON.parse(decodeURIComponent(escape(atob(raw))));
-  if(d.v!==1||typeof d.country!=="number")throw new Error("bad");
-  var keepBoard=G.leaderboard;
-  G=Object.assign(freshState(d.lang),d);
-  if(typeof G.gamesStarted!=="number"||G.gamesStarted<0)G.gamesStarted=0;
-  if(G.started&&G.gamesStarted<1)G.gamesStarted=1; /* starsze kody zapisu bez licznika */
-  /* zapis niesie licznik lokalny urządzenia, z którego pochodzi; wyższy
-     zostaje jako lokalny, a pokazywany jest zbiorczy, jeśli został pobrany */
-  localGamesStarted=Math.max(localGamesStarted,readGamesStarted(),G.gamesStarted);
-  storeGamesStarted();
-  G.gamesStarted=displayedGamesStarted();
-  if(!G.leaderboard||!G.leaderboard.length)G.leaderboard=keepBoard;
-  applyTexts();beginStage(G.country,G.stage);sfx("good");
- }catch(e){document.getElementById("loadFeedback").textContent=T().loadBad;sfx("bad")}
+ var d=decodeSaveCode(document.getElementById("loadCode").value);
+ if(!d){document.getElementById("loadFeedback").textContent=T().loadBad;sfx("bad");return}
+ var keepBoard=G.leaderboard;
+ G=Object.assign(freshState(d.lang),d);
+ if(G.started&&G.gamesStarted<1)G.gamesStarted=1;
+ /* zapis niesie licznik lokalny urządzenia, z którego pochodzi; wyższy
+    zostaje jako lokalny, a pokazywany jest zbiorczy, jeśli został pobrany */
+ localGamesStarted=Math.max(localGamesStarted,readGamesStarted(),G.gamesStarted);
+ storeGamesStarted();
+ G.gamesStarted=displayedGamesStarted();
+ G.leaderboard=keepBoard; /* ranking jest na serwerze, nie w kodzie */
+ applyTexts();drawCast(document.getElementById("titleCast"));drawCast(document.getElementById("finishCast"));
+ beginStage(G.country,G.stage);sfx("good");
 });
+function fetchWithTimeout(url,opts,ms){
+ if(typeof fetch!=="function")return Promise.reject(new Error("no fetch"));
+ opts=opts||{};opts.cache="no-store";
+ var timer=null;
+ if(typeof AbortController==="function"){
+  var ctl=new AbortController();opts.signal=ctl.signal;
+  timer=setTimeout(function(){ctl.abort()},ms||6000);
+ }
+ function done(){if(timer)clearTimeout(timer)}
+ return fetch(url,opts).then(function(r){done();return r},function(e){done();throw e});
+}
+/* Odczyt rankingu z serwera. Zwraca listę wpisów; odrzuca przy każdym
+   błędzie sieci/serwera (też 403/404) — wtedy pokazujemy ranking
+   lokalny z tego urządzenia, bez pokazywania błędu graczowi.
+   Wyjątek: odczyt przed zapisem wyniku (allowMissing), gdzie 404
+   znaczy pusty ranking i wolno go utworzyć zapisem PUT. */
+function fetchBoardEntries(allowMissing){
+ return fetchWithTimeout(BOARD_URL,{},6000).then(function(r){
+  if(r.status===404&&allowMissing)return [];
+  if(!r.ok)throw new Error("http "+r.status);
+  return r.json();
+ }).then(function(data){
+  var list=sanitizeEntries(Array.isArray(data)?data:(data?data.entries:null));
+  if(!list)throw new Error("bad board");
+  return list;
+ });
+}
+function flagEmoji(flag){
+ if(/^[A-Za-z]{2}$/.test(flag||"")){
+  var cc=flag.toUpperCase();
+  return String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65);
+ }
+ return flag||"";
+}
+function fmtBoardDate(iso){
+ if(!iso)return "—";
+ var d=new Date(iso);
+ if(isNaN(d.getTime()))return "—";
+ var locale=G.lang==="ga"?"ga-IE":(G.lang==="en"?"en-GB":"pl-PL");
+ try{
+  return d.toLocaleString(locale,{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
+ }catch(e){
+  return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()+" "+
+   ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+ }
+}
+function renderBoard(entries,isLocal){
+ var body=document.getElementById("boardBody"),t=T();
+ var sorted=entries.slice().sort(function(a,b){return a.time-b.time||(b.coins||0)-(a.coins||0)}).slice(0,10);
+ var html="";
+ if(!sorted.length)html="<p>"+t.boardEmpty+"</p>";
+ else{
+  var rows=sorted.map(function(e,i){
+   return '<tr><td class="lb-name">'+(i+1)+". "+escapeHtml(e.name)+
+    "</td><td>⏱ "+fmtTime(e.time)+"</td><td>🪙 "+e.coins+
+    '</td><td class="lb-date">'+escapeHtml(fmtBoardDate(e.date))+
+    '</td><td class="lb-flag">'+escapeHtml(flagEmoji(e.flag))+"</td></tr>";
+  }).join("");
+  html='<table class="lb"><tr><th class="lb-name">'+t.name+"</th><th>"+t.time+"</th><th>"+t.coins+
+   '</th><th class="lb-date">'+t.date+'</th><th class="lb-flag">'+t.flagCol+"</th></tr>"+rows+"</table>";
+ }
+ if(isLocal)html+='<p class="board-note">'+t.boardLocal+"</p>";
+ body.innerHTML=html;
+}
+var boardRequest=0;
 function openBoard(from){
  loadReturn=from||"play";mode="board";showOverlay("ovBoard");applyTexts();
  var body=document.getElementById("boardBody");
- if(!G.leaderboard.length){body.innerHTML="<p>"+T().boardEmpty+"</p>";return}
- var rows=G.leaderboard.slice().sort(function(a,b){return a.time-b.time||(b.coins||0)-(a.coins||0)}).slice(0,10)
-  .map(function(e,i){return "<tr><td>"+(i+1)+". "+escapeHtml(e.name)+"</td><td>⏱ "+fmtTime(e.time)+"</td><td>🪙 "+(typeof e.coins==="number"?e.coins:"—")+"</td></tr>"}).join("");
- body.innerHTML='<table class="lb"><tr><th>'+T().name+'</th><th>'+T().time+"</th><th>"+T().coins+"</th></tr>"+rows+"</table>";
+ body.innerHTML="<p>"+T().boardLoading+"</p>";
+ var req=++boardRequest;
+ fetchBoardEntries().then(function(entries){
+  if(req!==boardRequest||mode!=="board")return;
+  renderBoard(entries,false);
+ },function(){
+  /* serwer nieosiągalny: ranking lokalny z tego urządzenia, bez błędu */
+  if(req!==boardRequest||mode!=="board")return;
+  renderBoard(G.leaderboard,true);
+ });
+}
+/* Kraj gracza z jego IP — tylko kod kraju do flagi przy wpisie.
+   Jak się nie uda, wpis zapisuje się bez flagi. */
+function fetchCountryCode(){
+ function from(url){
+  return fetchWithTimeout(url,{},4000).then(function(r){
+   if(!r.ok)throw new Error("http "+r.status);
+   return r.json();
+  }).then(function(d){
+   var cc=d&&(d.country_code||d.countryCode||d.country);
+   if(typeof cc!=="string"||!/^[A-Za-z]{2}$/.test(cc))throw new Error("no country");
+   return cc.toUpperCase();
+  });
+ }
+ return from("https://ipapi.co/json/").then(null,function(){
+  return from("https://ipwho.is/json/");
+ }).then(null,function(){return ""});
+}
+/* Zapis wyniku: najpierw lokalnie na tym urządzeniu, potem na serwer
+   (GET, dopisanie wpisu, PUT całości). Gdy odczyt z serwera się nie
+   uda (poza 404 = pusty ranking), nie nadpisujemy serwera — wynik
+   zostaje lokalnie i pokaże się w rankingu lokalnym. */
+function saveBoardEntry(entry){
+ G.leaderboard.push(entry);storeLocalBoard();
+ return fetchBoardEntries(true).then(function(entries){
+  entries.push(entry);
+  return fetchWithTimeout(BOARD_URL,{
+   method:"PUT",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({entries:entries})
+  },6000).then(function(r){
+   if(!r.ok)throw new Error("http "+r.status);
+   return true;
+  });
+ }).then(null,function(){return false});
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("menuBoard").addEventListener("click",function(){openBoard("play")});
@@ -1203,20 +1480,20 @@ document.getElementById("boardClose").addEventListener("click",function(){
    "gallery" is not timed), and closing returns to wherever it was
    opened from — the title screen or the pause menu. */
 var GALLERY_CAST=[
- {kind:"matosia",pl:"MaTosia",en:"MaTosia"},
- {kind:"elektro",pl:"ElektroMichał",en:"ElektroMichał"},
- {kind:"zetka",pl:"Zetka",en:"Zetka"},
- {kind:"toffi",pl:"Toffee",en:"Toffee"},
- {kind:"mania",pl:"Mania",en:"Mania"},
- {kind:"amelia",pl:"Amelia",en:"Amelia"},
- {kind:"coby",pl:"Kowboj Coby",en:"Cowboy Coby"},
- {kind:"mum",pl:"Mama",en:"Mum"},
- {kind:"messy",pl:"Bałaganiarz",en:"Bałaganiarz"},
- {kind:"dad",pl:"Tata",en:"Dad"}
+ {kind:"matosia",pl:"MaTosia",en:"MaTosia",ga:"MaTosia"},
+ {kind:"elektro",pl:"ElektroMichał",en:"ElektroMichał",ga:"ElektroMichał"},
+ {kind:"zetka",pl:"Zetka",en:"Zetka",ga:"Zetka"},
+ {kind:"toffi",pl:"Toffee",en:"Toffee",ga:"Toffee"},
+ {kind:"mania",pl:"Mania",en:"Mania",ga:"Mania"},
+ {kind:"amelia",pl:"Amelia",en:"Amelia",ga:"Amelia"},
+ {kind:"coby",pl:"Kowboj Coby",en:"Cowboy Coby",ga:"Buachaill Bó Coby"},
+ {kind:"mum",pl:"Mama",en:"Mum",ga:"Mamaí"},
+ {kind:"messy",pl:"Bałaganiarz",en:"Bałaganiarz",ga:"Bałaganiarz"},
+ {kind:"dad",pl:"Tata",en:"Dad",ga:"Daidí"}
 ];
 var GALLERY_RESCUE=[
- {pl:"Zetka",en:"Zetka"},{pl:"Mania",en:"Mania"},{pl:"Amelia",en:"Amelia"},
- {pl:"Mama",en:"Mum"},{pl:"Tata",en:"Dad"}
+ {pl:"Zetka",en:"Zetka",ga:"Zetka"},{pl:"Mania",en:"Mania",ga:"Mania"},{pl:"Amelia",en:"Amelia",ga:"Amelia"},
+ {pl:"Mama",en:"Mum",ga:"Mamaí"},{pl:"Tata",en:"Dad",ga:"Daidí"}
 ];
 function drawCountryThumb(el,ci){
  var co=COUNTRIES[ci];
@@ -1288,10 +1565,23 @@ function restartGame(){
 document.getElementById("menuRestart").addEventListener("click",function(){restartGame()});
 document.getElementById("finishAgain").addEventListener("click",function(){restartGame()});
 document.getElementById("finishMap").addEventListener("click",function(){openMap()});
+var finishSaving=false;
 document.getElementById("finishSave").addEventListener("click",function(){
+ if(finishSaving)return;
+ finishSaving=true;
+ var btn=document.getElementById("finishSave");
+ btn.disabled=true;btn.textContent=T().boardSaving;
  var name=document.getElementById("finishName").value.trim()||"MaTosia";
- G.leaderboard.push({name:name,time:G.elapsed,coins:G.coins});
- sfx("fanfare");openBoard("play");
+ var entry={name:name.slice(0,24),time:Math.round(G.elapsed),coins:G.coins,
+  date:new Date().toISOString(),flag:""};
+ sfx("fanfare");
+ fetchCountryCode().then(function(cc){
+  entry.flag=cc;
+  return saveBoardEntry(entry);
+ }).then(function(){
+  finishSaving=false;btn.disabled=false;applyTexts();
+  openBoard("play");
+ });
 });
 document.getElementById("overRetry").addEventListener("click",function(){
  G.lives=3;beginStage(G.country,G.stage);updateHUD()});
@@ -1300,10 +1590,12 @@ document.getElementById("overMap").addEventListener("click",function(){G.lives=3
 /* title / how */
 function chooseLang(lang){
  audioInit();G.lang=lang;applyTexts();sfx("click");
+ drawCast(document.getElementById("titleCast"));drawCast(document.getElementById("finishCast"));
  mode="how";showOverlay("ovHow");
 }
 document.getElementById("langPl").addEventListener("click",function(){chooseLang("pl")});
 document.getElementById("langEn").addEventListener("click",function(){chooseLang("en")});
+document.getElementById("langGa").addEventListener("click",function(){chooseLang("ga")});
 document.getElementById("howStart").addEventListener("click",function(){audioInit();sfx("good");enterCountry(G.country)});
 
 /* keypad */
@@ -1353,15 +1645,15 @@ window.addEventListener("keydown",function(e){
   else if(e.key==="Enter")submitAnswer();
   return;
  }
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){keys.left=true;document.getElementById("ctlLeft").classList.add("active")}
- if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){keys.right=true;document.getElementById("ctlRight").classList.add("active")}
- if(e.key==="ArrowUp"||e.key==="w"||e.key==="W"||e.key===" "){e.preventDefault();audioInit();if(!keys.jump)tryJump();keys.jump=true;document.getElementById("ctlJump").classList.add("active")}
+ if(e.key==="ArrowLeft"){e.preventDefault();keys.left=true;document.getElementById("ctlLeft").classList.add("active")}
+ if(e.key==="ArrowRight"){e.preventDefault();keys.right=true;document.getElementById("ctlRight").classList.add("active")}
+ if(e.key===" "){e.preventDefault();audioInit();if(!keys.jump)tryJump();keys.jump=true;document.getElementById("ctlJump").classList.add("active")}
  if(e.key==="Escape"){if(mode==="play")openMenu();else if(mode==="menu"){hideOverlays();mode="play"}else if(mode==="gallery")closeGallery()}
 });
 window.addEventListener("keyup",function(e){
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){keys.left=false;document.getElementById("ctlLeft").classList.remove("active")}
- if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){keys.right=false;document.getElementById("ctlRight").classList.remove("active")}
- if(e.key==="ArrowUp"||e.key==="w"||e.key==="W"||e.key===" "){keys.jump=false;document.getElementById("ctlJump").classList.remove("active")}
+ if(e.key==="ArrowLeft"){keys.left=false;document.getElementById("ctlLeft").classList.remove("active")}
+ if(e.key==="ArrowRight"){keys.right=false;document.getElementById("ctlRight").classList.remove("active")}
+ if(e.key===" "){keys.jump=false;document.getElementById("ctlJump").classList.remove("active")}
 });
 
 /* ============ PARTICLES ============ */
@@ -2050,9 +2342,9 @@ function portraitKind(who){
  if(/Mania/.test(who))return "mania";
  if(/Amelia/.test(who))return "amelia";
  if(/Coby/.test(who))return "coby";
- if(/Mama|Mum/.test(who))return "mum";
+ if(/Mama|Mum/.test(who))return "mum"; /* Mamaí też pasuje */
  if(/Bałaganiarz/.test(who))return "messy";
- if(/Tata|Dad/.test(who))return "dad";
+ if(/Tata|Dad|Daidí/.test(who))return "dad";
  return "matosia";
 }
 function drawPortrait(el,kind){
@@ -2109,14 +2401,16 @@ function drawCast(el){
   {x:760,f:0.82,lx:16,label:"ElektroMichał",draw:function(){drawRobot(0,-88,0.6)}},
   {x:878,f:0.67,label:"Toffee",draw:function(){drawDog(0,-34,1,1,true)}}
  ];
+ var castNames={Tata:{pl:"Tata",en:"Dad",ga:"Daidí"},Mama:{pl:"Mama",en:"Mum",ga:"Mamaí"}};
  cast.forEach(function(c){
+  var label=(castNames[c.label]&&castNames[c.label][G.lang])||c.label;
   ell(c.x,base+10,44*c.f,9,"rgba(60,90,50,.25)");
   ctx.save();ctx.translate(c.x,base);ctx.scale(s*c.f,s*c.f);c.draw();ctx.restore();
   ctx.font="900 23px Nunito";ctx.textAlign="center";
-  var lw=ctx.measureText(c.label).width+24;
+  var lw=ctx.measureText(label).width+24;
   ctx.fillStyle="rgba(255,255,255,.82)";rr(c.x+(c.lx||0)-lw/2,base+18,lw,34,17);ctx.fill();
   ctx.strokeStyle="rgba(255,201,60,.9)";ctx.lineWidth=2.5;rr(c.x+(c.lx||0)-lw/2,base+18,lw,34,17);ctx.stroke();
-  ctx.fillStyle="#17324f";ctx.fillText(c.label,c.x+(c.lx||0),base+42);
+  ctx.fillStyle="#17324f";ctx.fillText(label,c.x+(c.lx||0),base+42);
  });
  ctx=mainCtx;
 }
@@ -2715,7 +3009,7 @@ function drawPL(x,y,v){
   ctx.fillStyle="#1663b8";rr(x+300,y-96,120,40,9);ctx.fill();
   ctx.strokeStyle="#ffffff";ctx.lineWidth=3;rr(x+300,y-96,120,40,9);ctx.stroke();
   ctx.fillStyle="#ffffff";ctx.font="900 20px Nunito";ctx.textAlign="center";
-  ctx.fillText(G.lang==="en"?"River Brda":"rzeka Brda",x+360,y-70);
+  ctx.fillText(G.lang==="en"?"River Brda":(G.lang==="ga"?"Abhainn Brda":"rzeka Brda"),x+360,y-70);
  }
 }
 function drawTheme(co,t){
