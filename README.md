@@ -41,4 +41,4 @@ Keyboard (computer): ← → — run, Space — jump, digits 0–9, Backspace an
 
 ## Wersja / Version
 
-Aktualna wersja: **1.5**
+Aktualna wersja: **1.61**
