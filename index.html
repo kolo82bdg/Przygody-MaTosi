@@ -296,7 +296,7 @@ textarea.suggest{width:100%;min-height:110px;border-radius:14px;border:3px solid
         </div>
         <p class="games-counter" id="titleGames">🎮 Rozpoczęte gry: 0 · Games started: 0 · Cluichí tosaithe: 0</p>
         <!-- Numer wersji gry: kilka rzeczy naraz = pełny numer po kropce (1.42 → 1.5), mało małych rzeczy = +0.01 za każdą; 1.6 = tytuły w trzech językach, wybór działań (+ − × albo samo + −), urozmaicone dodawanie i odejmowanie, Amelia większa od MaTosi, a MaTosia większa od Mania, opcja Zakończ i formularz sugestii; 1.61 = dłuższe czekanie (60 s) na odpowiedź FormSubmit przy wysyłce sugestii; 1.7 = nowy podtytuł, efekty pixelfx, sprite'y postaci, rysowane flagi, tylko dodawanie dwóch liczb, jeden wpis w rankingu, Teide jako wulkan, komunikat FormSubmit po timeout -->
-        <p class="version" id="gameVersion">Wersja 1.72 · Version 1.72 · Leagan 1.72</p>
+        <p class="version" id="gameVersion">Wersja 1.73 · Version 1.73 · Leagan 1.73</p>
       </div>
     </div>
 
@@ -3621,11 +3621,7 @@ function makeQuestion(){
     a większa liczba zawsze po lewej stronie. */
  var forms=["add","missAdd","sub","borrow","missSub"];
  var form=forms[Math.floor(Math.random()*forms.length)];
- if(form==="add3"){
-  var sum3=ri(9,cap);c=ri(2,Math.max(2,Math.floor(sum3/4)));
-  b=ri(c,Math.max(c,Math.floor((sum3-c)/2)));a=sum3-b-c;
-  ans=sum3;text=a+" + "+b+" + "+c+" = ?";
- }else if(form==="missAdd"){
+ if(form==="missAdd"){
   var sum=ri(6,cap);ans=ri(2,Math.floor((sum-1)/2));a=sum-ans;
   text=a+" + ? = "+sum;
  }else if(form==="missSub"){
@@ -3639,16 +3635,13 @@ function makeQuestion(){
   for(var i=0;i<40;i++){var cand=ri(11,a-5);if(cand%10>a%10){b=cand;break}}
   if(!b)b=ri(2,a-2);
   ans=a-b;text=a+" − "+b+" = ?";
- }else if(form==="sub3"){
-  a=ri(15,cap);b=ri(3,Math.floor(a/2));c=ri(2,Math.min(b,a-b-1));
-  ans=a-b-c;text=a+" − "+b+" − "+c+" = ?";
  }else if(form==="sub"){
   a=ri(5,cap);b=ri(2,a-2);ans=a-b;text=a+" − "+b+" = ?";
  }else{ /* add */
   var sum2=ri(5,cap);a=ri(Math.ceil(sum2/2),sum2-2);b=sum2-a;
   ans=sum2;text=a+" + "+b+" = ?";
  }
- op=(form==="sub"||form==="borrow"||form==="missSub"||form==="sub3")?"−":"+";
+ op=(form==="sub"||form==="borrow"||form==="missSub")?"−":"+";
  return {a:a,b:b,op:op,ans:ans,text:text};
 }
 var currentGate=null,currentQ=null,answerStr="";
@@ -3881,7 +3874,10 @@ document.getElementById("completeMap").addEventListener("click",function(){openM
 
 /* map */
 function openMap(msg){
- prevMode=(mode==="play"||mode==="question")?"play":prevMode;
+ /* zapamiętaj tryb, z którego otwarto mapę (gra, koniec etapu,
+    koniec gry, pytanie); przy ponownym otwarciu z samej mapy
+    nie nadpisuj — zamknięcie wraca tam, skąd przyszliśmy */
+ if(mode!=="map")prevMode=mode;
  mode="map";showOverlay("ovMap");applyTexts();
  if(msg)document.getElementById("mapHint").textContent=msg;
  var body=document.getElementById("mapBody");body.innerHTML="";
@@ -3910,7 +3906,18 @@ function openMap(msg){
   div.appendChild(row);body.appendChild(div);
  });
 }
-document.getElementById("mapClose").addEventListener("click",function(){hideOverlays();mode="play";sfx("click")});
+document.getElementById("mapClose").addEventListener("click",function(){
+ /* wróć do trybu sprzed otwarcia mapy i pokaż jego nakładkę;
+    showOverlay przełącza nakładki wyłącznie, więc nie trzeba
+    najpierw chować wszystkich */
+ mode=prevMode||"play";
+ if(mode==="complete")showOverlay("ovComplete");
+ else if(mode==="finish")showOverlay("ovFinish");
+ else if(mode==="over")showOverlay("ovGameOver");
+ else if(mode==="question")showOverlay("ovQuestion");
+ else hideOverlays();
+ sfx("click")
+});
 document.getElementById("btnMap").addEventListener("click",function(){audioInit();if(mode==="play"||mode==="map")openMap()});
 
 /* menu / save / load / board */
@@ -4347,7 +4354,7 @@ function sendSuggestion(){
   method:"POST",
   headers:{"Content-Type":"application/json","Accept":"application/json"},
   body:JSON.stringify({name:name||"MaTosia",message:msg,
-   _subject:"Sugestia — Przygody MaTosi (wersja 1.72)",_captcha:"false"})
+   _subject:"Sugestia — Przygody MaTosi (wersja 1.73)",_captcha:"false"})
  },60000).then(function(r){
   if(!r.ok)throw new Error("http "+r.status);
   return r.json().catch(function(){return{}});
