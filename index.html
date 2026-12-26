@@ -296,7 +296,7 @@ textarea.suggest{width:100%;min-height:110px;border-radius:14px;border:3px solid
         </div>
         <p class="games-counter" id="titleGames">🎮 Rozpoczęte gry: 0 · Games started: 0 · Cluichí tosaithe: 0</p>
         <!-- Numer wersji gry: kilka rzeczy naraz = pełny numer po kropce (1.42 → 1.5), mało małych rzeczy = +0.01 za każdą; 1.6 = tytuły w trzech językach, wybór działań (+ − × albo samo + −), urozmaicone dodawanie i odejmowanie, Amelia większa od MaTosi, a MaTosia większa od Mania, opcja Zakończ i formularz sugestii; 1.61 = dłuższe czekanie (60 s) na odpowiedź FormSubmit przy wysyłce sugestii; 1.7 = nowy podtytuł, efekty pixelfx, sprite'y postaci, rysowane flagi, tylko dodawanie dwóch liczb, jeden wpis w rankingu, Teide jako wulkan, komunikat FormSubmit po timeout -->
-        <p class="version" id="gameVersion">Wersja 1.7 · Version 1.7 · Leagan 1.7</p>
+        <p class="version" id="gameVersion">Wersja 1.72 · Version 1.72 · Leagan 1.72</p>
       </div>
     </div>
 
@@ -4347,7 +4347,7 @@ function sendSuggestion(){
   method:"POST",
   headers:{"Content-Type":"application/json","Accept":"application/json"},
   body:JSON.stringify({name:name||"MaTosia",message:msg,
-   _subject:"Sugestia — Przygody MaTosi (wersja 1.7)",_captcha:"false"})
+   _subject:"Sugestia — Przygody MaTosi (wersja 1.72)",_captcha:"false"})
  },60000).then(function(r){
   if(!r.ok)throw new Error("http "+r.status);
   return r.json().catch(function(){return{}});
@@ -4527,7 +4527,7 @@ function update(dt){
  floaters=floaters.filter(function(f){f.y-=0.7;f.life--;return f.life>0});
  if(P.mathFx>0)P.mathFx-=dt;
  if(mode!=="play"||!level)return;
- var speed=4.4;
+ var speed=5.0;
  if(keys.left){P.vx=-speed;P.dir=-1}else if(keys.right){P.vx=speed;P.dir=1}else P.vx*=0.6;
  var prevBottom=P.y+P.h;
  P.x+=P.vx;P.vy+=0.62;P.y+=P.vy;
@@ -4543,7 +4543,7 @@ function update(dt){
    P.y=pl.y-P.h;P.vy=0;P.ground=true;
   }
  });
- if(P.ground&&Math.abs(P.vx)>0.6)P.phase+=0.28;
+ if(P.ground&&Math.abs(P.vx)>0.6)P.phase+=0.32;
  if(P.invuln>0)P.invuln--;
  trail.unshift({x:P.x,y:P.y,dir:P.dir,phase:P.phase});
  if(trail.length>90)trail.pop();
@@ -4557,7 +4557,7 @@ function update(dt){
  /* coins */
  level.coins.forEach(function(cn){
   if(!cn.taken&&Math.abs(P.x+18-cn.x)<34&&Math.abs(P.y+27-cn.y)<44){
-   cn.taken=true;G.coins++;G.coinBank++;sfx("coin");burst(cn.x,cn.y,"#ffd93c",8);pxCoin(cn.x-camX,cn.y-viewTop);
+   cn.taken=true;G.coins++;G.coinBank++;sfx("coin");burst(cn.x,cn.y,"#ffd93c",8);
    if(G.coinBank>=100){G.coinBank-=100;G.lives++;sfx("item");floater(P.x,P.y-24,T().extraLife);pxHeart(P.x+18-camX,P.y+27-viewTop)}
    updateHUD();
   }
