@@ -16,13 +16,13 @@
 <title>Przygody MaTosi — Na ratunek tacie</title>
 <meta property="og:title" content="Przygody MaTosi — Na ratunek tacie">
 <meta property="og:description" content="Pomóż MaTosi przejść przez 5 krajów, rozwiązać zadania ElektroMichała i uratować tatę! Gra matematyczna dla dzieci.">
-<meta property="og:image" content="https://calm-daffodil-192fee.netlify.app/icon-512.png">
-<meta property="og:url" content="https://calm-daffodil-192fee.netlify.app/">
+<meta property="og:image" content="https://kolo82bdg.github.io/Przygody-MaTosi/icon-512.png">
+<meta property="og:url" content="https://kolo82bdg.github.io/Przygody-MaTosi/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Przygody MaTosi — Na ratunek tacie">
 <meta name="twitter:description" content="Pomóż MaTosi przejść przez 5 krajów, rozwiązać zadania ElektroMichała i uratować tatę! Gra matematyczna dla dzieci.">
-<meta name="twitter:image" content="https://calm-daffodil-192fee.netlify.app/icon-512.png">
+<meta name="twitter:image" content="https://kolo82bdg.github.io/Przygody-MaTosi/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -296,7 +296,7 @@ textarea.suggest{width:100%;min-height:110px;border-radius:14px;border:3px solid
         </div>
         <p class="games-counter" id="titleGames">🎮 Rozpoczęte gry: 0 · Games started: 0 · Cluichí tosaithe: 0</p>
         <!-- Numer wersji gry: kilka rzeczy naraz = pełny numer po kropce (1.42 → 1.5), mało małych rzeczy = +0.01 za każdą; 1.6 = tytuły w trzech językach, wybór działań (+ − × albo samo + −), urozmaicone dodawanie i odejmowanie, Amelia większa od MaTosi, a MaTosia większa od Mania, opcja Zakończ i formularz sugestii; 1.61 = dłuższe czekanie (60 s) na odpowiedź FormSubmit przy wysyłce sugestii; 1.7 = nowy podtytuł, efekty pixelfx, sprite'y postaci, rysowane flagi, tylko dodawanie dwóch liczb, jeden wpis w rankingu, Teide jako wulkan, komunikat FormSubmit po timeout -->
-        <p class="version" id="gameVersion">Wersja 1.74 · Version 1.74 · Leagan 1.74</p>
+        <p class="version" id="gameVersion">Wersja 1.75 · Version 1.75 · Leagan 1.75</p>
       </div>
     </div>
 
@@ -4362,7 +4362,7 @@ function sendSuggestion(){
   method:"POST",
   headers:{"Content-Type":"application/json","Accept":"application/json"},
   body:JSON.stringify({name:name||"MaTosia",message:msg,
-   _subject:"Sugestia — Przygody MaTosi (wersja 1.74)",_captcha:"false"})
+   _subject:"Sugestia — Przygody MaTosi (wersja 1.75)",_captcha:"false"})
  },60000).then(function(r){
   if(!r.ok)throw new Error("http "+r.status);
   return r.json().catch(function(){return{}});
